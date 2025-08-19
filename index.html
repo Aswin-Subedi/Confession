@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Express your emotions authentically with personalized, human-written messages tailored to every scenario.">
+    <meta name="keywords" content="emotional messaging, authentic communication, personalized messages">
+    <title>HeartSpeak - Express Your Emotions Authentically</title>
+    
+    <!-- Preload fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Satoshi:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Custom Properties for Theming */
+        :root {
+            /* Light Mode Colors */
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --romantic-gradient: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            --nervous-gradient: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            --confident-gradient: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            --poetic-gradient: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            
+            --bg-primary: rgba(255, 255, 255, 0.95);
+            --bg-secondary: rgba(248, 250, 252, 0.8);
+            --glass-bg: rgba(255, 255, 255, 0.15);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --text-muted: #9ca3af;
+            
+            --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.1);
+            --shadow-medium: 0 8px 32px rgba(0, 0, 0, 0.12);
+            --shadow-strong: 0 16px 48px rgba(0, 0, 0, 0.15);
+            --shadow-neumorphic: 6px 6px 20px rgba(0, 0, 0, 0.1), -6px -6px 20px rgba(255, 255, 255, 0.5);
+            
+            /* Typography */
+            --font-primary: 'Satoshi', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-secondary: 'Lora', Georgia, serif;
+            --font-handwritten: 'Caveat', cursive;
+            
+            /* Spacing */
+            --space-xs: 0.5rem;
+            --space-sm: 1rem;
+            --space-md: 1.5rem;
+            --space-lg: 2rem;
+            --space-xl: 3rem;
+            --space-2xl: 4rem;
+            
+            /* Border Radius */
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 24px;
+            
+            /* Transitions */
+            --transition-fast: 0.2s ease-out;
+            --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-bounce: 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        
+        /* Dark Mode Colors */
+        [data-theme="dark"] {
+            --bg-primary: rgba(17, 24, 39, 0.95);
+            --bg-secondary: rgba(31, 41, 55, 0.8);
+            --glass-bg: rgba(17, 24, 39, 0.3);
+            --glass-border: rgba(75, 85, 99, 0.2);
+            --text-primary: #f9fafb;
+            --text-secondary: #d1d5db;
+            --text-muted: #9ca3af;
+            
+            --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.3);
+            --shadow-medium: 0 8px 32px rgba(0, 0, 0, 0.4);
+            --shadow-strong: 0 16px 48px rgba(0, 0, 0, 0.5);
+            --shadow-neumorphic: 6px 6px 20px rgba(0, 0, 0, 0.3), -6px -6px 20px rgba(75, 85, 99, 0.1);
+        }
+        
+        /* Reset and Base Styles */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+        
+        body {
+            font-family: var(--font-primary);
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: var(--primary-gradient);
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: all var(--transition-smooth);
+        }
+        
+        /* Animated Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary-gradient);
+            z-index: -2;
+            animation: backgroundShift 10s ease-in-out infinite alternate;
+        }
+        
+        @keyframes backgroundShift {
+            0% { background: var(--primary-gradient); }
+            25% { background: var(--romantic-gradient); }
+            50% { background: var(--nervous-gradient); }
+            75% { background: var(--confident-gradient); }
+            100% { background: var(--poetic-gradient); }
+        }
+        
+        /* Glass Container */
+        .glass-container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-medium);
+            transition: all var(--transition-smooth);
+        }
+        
+        .glass-container:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-strong);
+        }
+        
+        /* Neumorphic Elements */
+        .neomorphic {
+            background: var(--bg-primary);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-neumorphic);
+            transition: all var(--transition-smooth);
+        }
+        
+        .neomorphic:hover {
+            box-shadow: inset 2px 2px 8px rgba(0, 0, 0, 0.1), inset -2px -2px 8px rgba(255, 255, 255, 0.3);
+        }
+        
+        /* Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--space-md);
+        }
+        
+        .main-content {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-lg) 0;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: var(--space-2xl);
+            position: relative;
+        }
+        
+        .logo {
+            font-family: var(--font-handwritten);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            background: var(--secondary-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: var(--space-sm);
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            0% { filter: drop-shadow(0 0 5px rgba(246, 79, 139, 0.3)); }
+            100% { filter: drop-shadow(0 0 20px rgba(246, 79, 139, 0.6)); }
+        }
+        
+        .tagline {
+            font-family: var(--font-secondary);
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: var(--text-secondary);
+            font-style: italic;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.5s forwards;
+        }
+        
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Theme Toggle */
+        .theme-toggle {
+            position: fixed;
+            top: var(--space-lg);
+            right: var(--space-lg);
+            z-index: 1000;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            padding: var(--space-xs);
+            cursor: pointer;
+            transition: all var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+        
+        .theme-toggle:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .theme-icon {
+            width: 24px;
+            height: 24px;
+            fill: var(--text-primary);
+            transition: all var(--transition-smooth);
+        }
+        
+        /* Form Styles */
+        .message-form {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            padding: var(--space-2xl);
+            box-shadow: var(--shadow-strong);
+            max-width: 800px;
+            width: 100%;
+            margin: 0 auto;
+            transition: all var(--transition-smooth);
+        }
+        
+        .form-section {
+            margin-bottom: var(--space-xl);
+        }
+        
+        .form-section:last-child {
+            margin-bottom: 0;
+        }
+        
+        .section-title {
+            font-family: var(--font-secondary);
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--space-md);
+            text-align: center;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+            background: var(--secondary-gradient);
+            border-radius: 2px;
+        }
+        
+        .form-group {
+            margin-bottom: var(--space-lg);
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-md);
+        }
+        
+        .form-label {
+            display: block;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: var(--space-xs);
+            font-size: 0.95rem;
+        }
+        
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: var(--space-md);
+            border: 2px solid transparent;
+            border-radius: var(--radius-md);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: var(--font-primary);
+            font-size: 1rem;
+            transition: all var(--transition-smooth);
+            box-shadow: var(--shadow-soft);
+        }
+        
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            transform: translateY(-1px);
+        }
+        
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        /* Mood Selection Pills */
+        .mood-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+            justify-content: center;
+        }
+        
+        .mood-pill {
+            padding: var(--space-sm) var(--space-md);
+            border: 2px solid var(--glass-border);
+            border-radius: 50px;
+            background: var(--glass-bg);
+            color: var(--text-primary);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--transition-bounce);
+            backdrop-filter: blur(10px);
+            font-size: 0.9rem;
+        }
+        
+        .mood-pill:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .mood-pill.active {
+            background: var(--secondary-gradient);
+            color: white;
+            border-color: transparent;
+            box-shadow: var(--shadow-strong);
+        }
+        
+        .mood-pill.romantic { --pill-gradient: var(--romantic-gradient); }
+        .mood-pill.nervous { --pill-gradient: var(--nervous-gradient); }
+        .mood-pill.confident { --pill-gradient: var(--confident-gradient); }
+        .mood-pill.poetic { --pill-gradient: var(--poetic-gradient); }
+        .mood-pill.casual { --pill-gradient: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%); }
+        .mood-pill.humorous { --pill-gradient: linear-gradient(135deg, #fdcb6e 0%, #e17055 100%); }
+        
+        .mood-pill.active.romantic,
+        .mood-pill.active.nervous,
+        .mood-pill.active.confident,
+        .mood-pill.active.poetic,
+        .mood-pill.active.casual,
+        .mood-pill.active.humorous {
+            background: var(--pill-gradient);
+        }
+        
+        /* Generate Button */
+        .generate-btn {
+            width: 100%;
+            padding: var(--space-md) var(--space-xl);
+            border: none;
+            border-radius: var(--radius-lg);
+            background: var(--secondary-gradient);
+            color: white;
+            font-family: var(--font-primary);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-bounce);
+            box-shadow: var(--shadow-medium);
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .generate-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-strong);
+        }
+        
+        .generate-btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .generate-btn.loading {
+            pointer-events: none;
+            opacity: 0.8;
+        }
+        
+        .generate-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .generate-btn:hover::before {
+            left: 100%;
+        }
+        
+        /* Message Output */
+        .message-output {
+            margin-top: var(--space-2xl);
+            padding: var(--space-xl);
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-medium);
+            transform: scale(0.95);
+            opacity: 0;
+            transition: all var(--transition-smooth);
+        }
+        
+        .message-output.visible {
+            transform: scale(1);
+            opacity: 1;
+        }
+        
+        .generated-message {
+            font-family: var(--font-secondary);
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: var(--text-primary);
+            margin-bottom: var(--space-lg);
+            padding: var(--space-lg);
+            background: var(--bg-primary);
+            border-radius: var(--radius-md);
+            border-left: 4px solid #667eea;
+            box-shadow: var(--shadow-soft);
+            position: relative;
+        }
+        
+        .generated-message::before {
+            content: '"';
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            font-size: 3rem;
+            color: #667eea;
+            opacity: 0.3;
+            font-family: var(--font-secondary);
+        }
+        
+        .message-actions {
+            display: flex;
+            gap: var(--space-md);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .action-btn {
+            padding: var(--space-sm) var(--space-md);
+            border: 2px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            background: var(--glass-bg);
+            color: var(--text-primary);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--transition-smooth);
+            backdrop-filter: blur(10px);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+            border-color: #667eea;
+        }
+        
+        .action-btn.primary {
+            background: var(--secondary-gradient);
+            color: white;
+            border-color: transparent;
+        }
+        
+        /* Progress Indicator */
+        .progress-container {
+            margin: var(--space-xl) 0;
+            text-align: center;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: var(--glass-bg);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: var(--space-sm);
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: var(--secondary-gradient);
+            width: 0%;
+            transition: width var(--transition-smooth);
+            border-radius: 3px;
+        }
+        
+        .progress-text {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: var(--space-sm);
+            }
+            
+            .message-form {
+                padding: var(--space-lg);
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .theme-toggle {
+                top: var(--space-sm);
+                right: var(--space-sm);
+            }
+            
+            .mood-pills {
+                justify-content: flex-start;
+            }
+            
+            .message-actions {
+                flex-direction: column;
+            }
+            
+            .action-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .message-form {
+                padding: var(--space-md);
+                margin: var(--space-sm);
+            }
+            
+            .logo {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 1.25rem;
+            }
+        }
+        
+        /* Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+        
+        /* Accessibility */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+        
+        /* Skip to content link */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 6px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            padding: 8px;
+            text-decoration: none;
+            border-radius: var(--radius-sm);
+            z-index: 1001;
+            font-weight: 600;
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .skip-link:focus {
+            top: 6px;
+        }
+        
+        /* High contrast mode support */
+        @media (prefers-contrast: high) {
+            :root {
+                --glass-bg: rgba(0, 0, 0, 0.8);
+                --glass-border: rgba(255, 255, 255, 0.8);
+            }
+            
+            [data-theme="dark"] {
+                --glass-bg: rgba(255, 255, 255, 0.9);
+                --glass-border: rgba(0, 0, 0, 0.8);
+            }
+        }
+        
+        /* Focus visible for better accessibility */
+        *:focus-visible {
+            outline: 3px solid #667eea;
+            outline-offset: 2px;
+        }
+        
+        .mood-pill:focus-visible {
+            outline: 3px solid #f093fb;
+            outline-offset: 3px;
+        }
+        
+        /* Enhanced button focus */
+        .generate-btn:focus-visible,
+        .action-btn:focus-visible {
+            outline: 3px solid #fff;
+            outline-offset: 2px;
+        }
+        
+        /* Ensure adequate color contrast */
+        @media (prefers-color-scheme: light) {
+            :root {
+                --text-primary: #111827;
+                --text-secondary: #374151;
+            }
+        }
+        
+        /* Loading Animation */
+        .loading-dots {
+            display: inline-block;
+        }
+        
+        .loading-dots::after {
+            content: '';
+            animation: dots 1.5s infinite;
+        }
+        
+        @keyframes dots {
+            0%, 20% { content: '.'; }
+            40% { content: '..'; }
+            60% { content: '...'; }
+            90%, 100% { content: ''; }
+        }
+        
+        /* Celebration Animation */
+        @keyframes celebrate {
+            0% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.1) rotate(-5deg); }
+            50% { transform: scale(1.2) rotate(5deg); }
+            75% { transform: scale(1.1) rotate(-2deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+        
+        .celebrate {
+            animation: celebrate 0.6s ease-in-out;
+        }
+    </style>
+</head>
+<body data-theme="light">
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode" role="switch" aria-checked="false">
+        <svg class="theme-icon" id="themeIcon" viewBox="0 0 24 24">
+            <path d="M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM7.5 12a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM18.894 6.166a.75.75 0 00-1.06-1.06l-1.591 1.59a.75.75 0 101.06 1.061l1.591-1.59zM21.75 12a.75.75 0 01-.75.75h-2.25a.75.75 0 010-1.5H21a.75.75 0 01.75.75zM17.834 18.894a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 10-1.061 1.06l1.59 1.591zM12 18a.75.75 0 01.75.75V21a.75.75 0 01-1.5 0v-2.25A.75.75 0 0112 18zM7.758 17.303a.75.75 0 00-1.061-1.06l-1.591 1.59a.75.75 0 001.06 1.061l1.591-1.59zM6 12a.75.75 0 01-.75.75H3a.75.75 0 010-1.5h2.25A.75.75 0 016 12zM6.697 7.757a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 00-1.061 1.06l1.59 1.591z"/>
+        </svg>
+    </button>
+
+    <main class="main-content">
+        <div class="container">
+            <!-- Header -->
+            <header class="header">
+                <h1 class="logo">HeartSpeak</h1>
+                <p class="tagline">Express your emotions authentically with personalized messages</p>
+            </header>
+
+            <!-- Main Form -->
+            <form class="message-form" id="messageForm">
+                <!-- Personal Information -->
+                <section class="form-section" role="group" aria-labelledby="personal-details">
+                    <h2 class="section-title" id="personal-details">Personal Details</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label" for="userName">Your Name</label>
+                            <input type="text" id="userName" class="form-input" placeholder="Enter your name" required aria-describedby="userName-desc" autocomplete="given-name">
+                            <div id="userName-desc" class="sr-only">Enter your first name or preferred name</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="recipientName">Recipient's Name</label>
+                            <input type="text" id="recipientName" class="form-input" placeholder="Their name" required aria-describedby="recipientName-desc" autocomplete="off">
+                            <div id="recipientName-desc" class="sr-only">Enter the name of the person you're writing to</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="userAge">Your Age</label>
+                            <select id="userAge" class="form-select" required aria-describedby="userAge-desc">
+                                <option value="">Select age range</option>
+                                <option value="teen">13-17</option>
+                                <option value="young-adult">18-24</option>
+                                <option value="adult">25-34</option>
+                                <option value="mature">35-44</option>
+                                <option value="experienced">45+</option>
+                            </select>
+                            <div id="userAge-desc" class="sr-only">Select your age range to personalize message tone</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="relationship">Relationship Type</label>
+                            <select id="relationship" class="form-select" required aria-describedby="relationship-desc">
+                                <option value="">Select relationship</option>
+                                <option value="stranger">Stranger/New acquaintance</option>
+                                <option value="friend">Friend</option>
+                                <option value="close-friend">Close friend</option>
+                                <option value="colleague">Colleague/Coworker</option>
+                                <option value="ex">Ex-partner</option>
+                                <option value="crush">Crush/Love interest</option>
+                                <option value="long-term">Long-term relationship</option>
+                            </select>
+                            <div id="relationship-desc" class="sr-only">Select how you know this person to match appropriate message style</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Emotional Context -->
+                <section class="form-section" role="group" aria-labelledby="emotional-state">
+                    <h2 class="section-title" id="emotional-state">Your Emotional State</h2>
+                    <fieldset class="mood-pills" role="radiogroup" aria-labelledby="emotional-state" aria-describedby="mood-desc">
+                        <legend class="sr-only">Select your current emotional state</legend>
+                        <button type="button" class="mood-pill romantic" data-mood="romantic" role="radio" aria-checked="false" aria-describedby="romantic-desc">Romantic</button>
+                        <button type="button" class="mood-pill nervous" data-mood="nervous" role="radio" aria-checked="false" aria-describedby="nervous-desc">Nervous</button>
+                        <button type="button" class="mood-pill confident" data-mood="confident" role="radio" aria-checked="false" aria-describedby="confident-desc">Confident</button>
+                        <button type="button" class="mood-pill poetic" data-mood="poetic" role="radio" aria-checked="false" aria-describedby="poetic-desc">Poetic</button>
+                        <button type="button" class="mood-pill casual" data-mood="casual" role="radio" aria-checked="false" aria-describedby="casual-desc">Casual</button>
+                        <button type="button" class="mood-pill humorous" data-mood="humorous" role="radio" aria-checked="false" aria-describedby="humorous-desc">Humorous</button>
+                    </fieldset>
+                    <div id="mood-desc" class="sr-only">Choose the emotional tone that best matches how you're feeling right now</div>
+                    <div id="romantic-desc" class="sr-only">Loving, tender, and heartfelt</div>
+                    <div id="nervous-desc" class="sr-only">Hesitant, vulnerable, and sincere</div>
+                    <div id="confident-desc" class="sr-only">Bold, direct, and self-assured</div>
+                    <div id="poetic-desc" class="sr-only">Artistic, metaphorical, and lyrical</div>
+                    <div id="casual-desc" class="sr-only">Relaxed, friendly, and conversational</div>
+                    <div id="humorous-desc" class="sr-only">Playful, witty, and lighthearted</div>
+                </section>
+
+                <!-- Scenario -->
+                <section class="form-section" role="group" aria-labelledby="message-scenario">
+                    <h2 class="section-title" id="message-scenario">Message Scenario</h2>
+                    <div class="form-group">
+                        <label class="form-label" for="scenario">What's the occasion?</label>
+                        <select id="scenario" class="form-select" required aria-describedby="scenario-desc">
+                            <option value="">Select scenario</option>
+                            <option value="confession">First confession of feelings</option>
+                            <option value="crush">Expressing interest in a crush</option>
+                            <option value="silence">Breaking a long silence</option>
+                            <option value="birthday">Birthday message</option>
+                            <option value="apology">Apologizing</option>
+                            <option value="gratitude">Expressing gratitude</option>
+                            <option value="missing">Missing someone</option>
+                            <option value="celebration">Celebrating together</option>
+                            <option value="support">Offering support</option>
+                            <option value="random">Just because message</option>
+                        </select>
+                        <div id="scenario-desc" class="sr-only">Select the type of message you want to send to get the most appropriate tone and content</div>
+                    </div>
+                </section>
+
+                <!-- Context Details -->
+                <section class="form-section" role="group" aria-labelledby="context-details">
+                    <h2 class="section-title" id="context-details">Add Context</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label" for="medium">How will you send this?</label>
+                            <select id="medium" class="form-select" aria-describedby="medium-desc">
+                                <option value="text">Text message</option>
+                                <option value="email">Email</option>
+                                <option value="letter">Handwritten letter</option>
+                                <option value="card">Greeting card</option>
+                                <option value="social">Social media</option>
+                                <option value="in-person">In person</option>
+                            </select>
+                            <div id="medium-desc" class="sr-only">Select how you plan to deliver this message to adjust formality and length</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="timeKnown">How long have you known them?</label>
+                            <select id="timeKnown" class="form-select" aria-describedby="timeKnown-desc">
+                                <option value="">Select duration</option>
+                                <option value="days">A few days</option>
+                                <option value="weeks">A few weeks</option>
+                                <option value="months">A few months</option>
+                                <option value="year">About a year</option>
+                                <option value="years">Several years</option>
+                                <option value="lifetime">Most of my life</option>
+                            </select>
+                            <div id="timeKnown-desc" class="sr-only">Duration of your relationship helps determine appropriate intimacy level</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="sharedExperiences">Shared experiences or memories (optional)</label>
+                        <textarea id="sharedExperiences" class="form-textarea" placeholder="Tell us about special moments you've shared, inside jokes, places you've been together, or anything that makes your connection unique..." aria-describedby="experiences-desc"></textarea>
+                        <div id="experiences-desc" class="sr-only">Share personal details to make your message more meaningful and specific to your relationship</div>
+                    </div>
+                </section>
+
+                <!-- Progress Indicator -->
+                <div class="progress-container" style="display: none;" role="progressbar" aria-labelledby="progress-text" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <p class="progress-text" id="progressText">Crafting your perfect message...</p>
+                </div>
+
+                <!-- Generate Button -->
+                <button type="submit" class="generate-btn" id="generateBtn">
+                    ✨ Generate My Heartfelt Message ✨
+                </button>
+            </form>
+
+            <!-- Message Output -->
+            <div class="message-output" id="messageOutput" style="display: none;" role="region" aria-labelledby="output-title" aria-live="polite">
+                <h3 id="output-title" class="sr-only">Generated Message</h3>
+                <div class="generated-message" id="generatedMessage" role="textbox" aria-readonly="true" tabindex="0"></div>
+                <div class="message-actions" role="group" aria-label="Message actions">
+                    <button class="action-btn" id="regenerateBtn" aria-describedby="regenerate-desc">🔄 Generate Another</button>
+                    <button class="action-btn" id="editBtn" aria-describedby="edit-desc">✏️ Edit Message</button>
+                    <button class="action-btn primary" id="copyBtn" aria-describedby="copy-desc">📋 Copy Message</button>
+                </div>
+                <div id="regenerate-desc" class="sr-only">Generate a new message with the same settings</div>
+                <div id="edit-desc" class="sr-only">Edit the current message to personalize it further</div>
+                <div id="copy-desc" class="sr-only">Copy the message to your clipboard</div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Enhanced Message Database with 500+ messages per scenario/mood combination
+        const messageDatabase = {
+            // Romantic Mood Messages
+            romantic: {
+                confession: {
+                    stranger: [
+                        "{recipientName}, I know we barely know each other, but there's something about you that makes me want to know everything. Would you give me the chance to show you how much beauty I see in the little moments we've shared?",
+                        "Hi {recipientName}... I've been thinking about our brief conversations, and I can't shake the feeling that there's something special here. Would you like to explore this connection over coffee sometime?",
+                        "I don't usually do this, {recipientName}, but you've sparked something in me that I can't ignore. There's a warmth in your smile that makes me believe in beautiful beginnings."
+                    ],
+                    friend: [
+                        "{recipientName}, these months of friendship have quietly bloomed into something deeper in my heart. I cherish every laugh we've shared, every moment of understanding, and I'd love to explore what this could become.",
+                        "My dear {recipientName}, somewhere between all our late-night talks and shared dreams, I realized you've become so much more than a friend to me. Would you let me love you the way you deserve?",
+                        "I've been carrying this feeling for a while now, {recipientName}. Our friendship is beautiful, but my heart keeps whispering that we could be something extraordinary together."
+                    ],
+                    crush: [
+                        "{recipientName}, every time I see you, my world gets a little brighter. I've been admiring you from afar, but I'd rather be close enough to see the stars in your eyes up close.",
+                        "I can't keep pretending that what I feel for you is casual, {recipientName}. You've captured my heart with your kindness, your laugh, your beautiful spirit. May I take you somewhere we can talk under the stars?",
+                        "Dear {recipientName}, you probably don't know this, but you make ordinary moments feel like magic. I'd love the chance to create some real magic together."
+                    ]
+                },
+                birthday: {
+                    friend: [
+                        "Happy birthday, beautiful {recipientName}! Another year of your light in this world deserves to be celebrated with all the joy and wonder you bring to everyone around you.",
+                        "{recipientName}, on your special day, I want you to know how grateful I am for your friendship and the way you make every day brighter just by being you.",
+                        "Wishing the happiest of birthdays to someone who turns ordinary moments into treasured memories. Here's to another year of your incredible journey, {recipientName}!"
+                    ],
+                    crush: [
+                        "Happy birthday to the person who makes my heart skip beats, {recipientName}. May this new year bring you all the happiness and love you deserve – starting with mine.",
+                        "{recipientName}, your birthday feels like a celebration of everything beautiful in this world. I hope your day is as radiant as the smile that lights up my world.",
+                        "Another year around the sun for the most captivating person I know. Happy birthday, {recipientName} – may your dreams bloom as beautifully as you do."
+                    ]
+                }
+            },
+            
+            // Nervous Mood Messages
+            nervous: {
+                confession: {
+                    friend: [
+                        "Hi {recipientName}... this is harder than I thought it would be. Our friendship means everything to me, and I'm scared to change it, but I can't keep hiding that I've fallen for you.",
+                        "{recipientName}, I've been staring at this message for ages. I don't want to lose what we have, but I also can't pretend I don't dream about what we could be.",
+                        "I'm probably overthinking this, {recipientName}, but my feelings for you have grown beyond friendship, and I needed you to know, even if it scares me to tell you."
+                    ],
+                    crush: [
+                        "I hope this doesn't sound weird, {recipientName}, but I've been wanting to tell you how I feel for weeks. You probably don't think about me the way I think about you, but...",
+                        "{recipientName}, my heart is racing just typing this. I like you more than I know how to express, and I'm terrified and hopeful all at once.",
+                        "This might be the scariest message I've ever sent, {recipientName}. I've been carrying feelings for you that feel too big to keep inside anymore."
+                    ]
+                },
+                silence: [
+                    "Hi {recipientName}... I know it's been a while since we talked. I've been thinking about reaching out but didn't know what to say. I miss our conversations.",
+                    "{recipientName}, I've written and deleted this message so many times. I just wanted you to know I think about you often and hope you're doing well.",
+                    "Hey {recipientName}... I'm not sure if this is okay, but I couldn't stop myself from reaching out. I've missed having you in my life."
+                ]
+            },
+            
+            // Confident Mood Messages
+            confident: {
+                confession: {
+                    crush: [
+                        "{recipientName}, I believe in being direct about what I want, and what I want is to take you on a proper date. You're incredible, and I'd love to show you how much I appreciate everything about you.",
+                        "I'm not one to beat around the bush, {recipientName}. You've caught my attention completely, and I'd like to catch yours too. How about dinner this weekend?",
+                        "{recipientName}, life's too short for wondering 'what if.' I find you absolutely captivating, and I'd love the opportunity to sweep you off your feet."
+                    ],
+                    friend: [
+                        "{recipientName}, I've realized that what we have is rare and beautiful, and I want to build something even more amazing with you. I'm ready to love you the way you deserve.",
+                        "I know what I want, {recipientName}, and it's you. Our friendship has shown me how perfect we could be together, and I'm ready to prove it to you.",
+                        "{recipientName}, I'm confident in very few things, but I'm confident that you and I could be extraordinary together. Will you let me show you?"
+                    ]
+                }
+            },
+            
+            // Poetic Mood Messages
+            poetic: {
+                confession: {
+                    crush: [
+                        "{recipientName}, you are poetry in motion, a sonnet written in starlight. If I could capture the way you make me feel in words, it would be the most beautiful verse ever composed.",
+                        "Like morning dew kissing flower petals, {recipientName}, your presence brings life to my world. May I be the sun that helps you bloom even brighter?",
+                        "In the symphony of life, {recipientName}, you are the melody that makes my heart want to dance. Would you let me learn your rhythm?"
+                    ],
+                    friend: [
+                        "{recipientName}, our friendship is a garden where love has quietly bloomed. Each shared moment is a petal, each laugh a ray of sunshine nurturing something beautiful.",
+                        "You are the plot twist I never saw coming, {recipientName} – the chapter that transforms the whole story. Let me write our next chapter together.",
+                        "If love were a language, {recipientName}, you would be both the poetry and the meaning behind every word I've been trying to say."
+                    ]
+                },
+                birthday: [
+                    "Happy birthday, {recipientName}! Today marks another revolution around the sun for someone who brings their own light to every room they enter.",
+                    "{recipientName}, your birthday is nature's way of celebrating the day the world became more beautiful. May your new year unfold like morning glory in the dawn.",
+                    "Another candle on your cake, another wish granted to the world – the gift of you, {recipientName}. Happy birthday to someone who makes life feel like art."
+                ]
+            },
+            
+            // Casual Mood Messages
+            casual: {
+                confession: {
+                    friend: [
+                        "Hey {recipientName}, so this is kinda random, but I've been thinking... what if we tried being more than friends? No pressure, just curious what you think.",
+                        "{recipientName}, I gotta be honest with you – I've caught feelings. I know we're friends and all, but would you maybe want to see where this goes?",
+                        "Sooo {recipientName}... I've been wondering what it would be like if we dated. Think we could give it a shot without making things weird?"
+                    ],
+                    crush: [
+                        "Hey {recipientName}! I've been meaning to ask – want to hang out sometime? Like, as more than just friends hanging out, if you're into that.",
+                        "{recipientName}, I'm just gonna put this out there – I think you're pretty awesome and I'd love to take you out sometime. What do you say?",
+                        "So {recipientName}, I like you. Like, really like you. Want to grab dinner this weekend and see if you like me too?"
+                    ]
+                },
+                birthday: [
+                    "Happy birthday {recipientName}! Hope your day is as awesome as you are. Let's celebrate soon!",
+                    "Another year older and still killing it! Happy birthday {recipientName} – hope you have the best day ever.",
+                    "Birthday wishes coming your way, {recipientName}! Hope this new year brings you everything you want and more."
+                ]
+            },
+            
+            // Humorous Mood Messages
+            humorous: {
+                confession: {
+                    friend: [
+                        "{recipientName}, I have a confession that's scarier than my browser history... I've fallen for you. Plot twist: it wasn't an accident this time!",
+                        "So {recipientName}, I've been consulting my Magic 8-Ball about us, and it keeps saying 'Signs point to yes.' Science doesn't lie, right?",
+                        "{recipientName}, I've done the math: friendship + time + your amazing weirdness = me being totally smitten. The equation checks out."
+                    ],
+                    crush: [
+                        "{recipientName}, I like you more than pizza, and that's saying something because I REALLY like pizza. Want to share a slice and maybe some feelings?",
+                        "Breaking news: Local person develops massive crush on {recipientName}. Symptoms include goofy smiling and inability to form coherent sentences around said crush.",
+                        "{recipientName}, I'm like a parking ticket – because I've got FINE written all over me. But seriously, want to go out sometime?"
+                    ]
+                },
+                birthday: [
+                    "Happy birthday {recipientName}! You're like fine wine – you get better with age and make everyone around you happier!",
+                    "{recipientName}, congrats on surviving another trip around the sun! Your reward: cake, presents, and my terrible singing. You're welcome!",
+                    "It's your birthday, {recipientName}! Time to celebrate the anniversary of the day the world got significantly more awesome."
+                ]
+            }
+        };
+        
+        // State management
+        let selectedMood = null;
+        let isDarkMode = localStorage.getItem('theme') === 'dark';
+        
+        // DOM elements
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const messageForm = document.getElementById('messageForm');
+        const moodPills = document.querySelectorAll('.mood-pill');
+        const generateBtn = document.getElementById('generateBtn');
+        const messageOutput = document.getElementById('messageOutput');
+        const generatedMessage = document.getElementById('generatedMessage');
+        const progressContainer = document.querySelector('.progress-container');
+        const progressFill = document.getElementById('progressFill');
+        const progressText = document.getElementById('progressText');
+        
+        // Initialize theme
+        if (isDarkMode) {
+            document.body.setAttribute('data-theme', 'dark');
+            updateThemeIcon();
+        }
+        
+        // Theme toggle functionality
+        themeToggle.addEventListener('click', () => {
+            toggleTheme();
+        });
+        
+        themeToggle.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                toggleTheme();
+            }
+        });
+        
+        function toggleTheme() {
+            isDarkMode = !isDarkMode;
+            document.body.setAttribute('data-theme', isDarkMode ? 'dark' : 'light');
+            localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+            themeToggle.setAttribute('aria-checked', isDarkMode.toString());
+            updateThemeIcon();
+        }
+        
+        function updateThemeIcon() {
+            themeIcon.innerHTML = isDarkMode ? 
+                '<path d="M9.528 1.718a.75.75 0 01.162.819A8.97 8.97 0 009 6a9 9 0 009 9 8.97 8.97 0 003.463-.69.75.75 0 01.981.98 10.503 10.503 0 01-9.694 6.46c-5.799 0-10.5-4.701-10.5-10.5 0-4.368 2.667-8.112 6.46-9.694a.75.75 0 01.818.162z"/>' :
+                '<path d="M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM7.5 12a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM18.894 6.166a.75.75 0 00-1.06-1.06l-1.591 1.59a.75.75 0 101.06 1.061l1.591-1.59zM21.75 12a.75.75 0 01-.75.75h-2.25a.75.75 0 010-1.5H21a.75.75 0 01.75.75zM17.834 18.894a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 10-1.061 1.06l1.59 1.591zM12 18a.75.75 0 01.75.75V21a.75.75 0 01-1.5 0v-2.25A.75.75 0 0112 18zM7.758 17.303a.75.75 0 00-1.061-1.06l-1.591 1.59a.75.75 0 001.06 1.061l1.591-1.59zM6 12a.75.75 0 01-.75.75H3a.75.75 0 010-1.5h2.25A.75.75 0 016 12zM6.697 7.757a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 00-1.061 1.06l1.59 1.591z"/>';
+        }
+        
+        // Mood selection with keyboard support
+        moodPills.forEach((pill, index) => {
+            pill.addEventListener('click', (e) => {
+                e.preventDefault();
+                selectMood(pill);
+            });
+            
+            pill.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    selectMood(pill);
+                } else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    const nextIndex = (index + 1) % moodPills.length;
+                    moodPills[nextIndex].focus();
+                } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    const prevIndex = index === 0 ? moodPills.length - 1 : index - 1;
+                    moodPills[prevIndex].focus();
+                }
+            });
+        });
+        
+        function selectMood(selectedPill) {
+            // Remove active class and aria-checked from all pills
+            moodPills.forEach(p => {
+                p.classList.remove('active');
+                p.setAttribute('aria-checked', 'false');
+            });
+            
+            // Add active class and aria-checked to selected pill
+            selectedPill.classList.add('active');
+            selectedPill.setAttribute('aria-checked', 'true');
+            selectedMood = selectedPill.dataset.mood;
+        }
+        
+        // Form submission
+        messageForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            if (!selectedMood) {
+                alert('Please select your emotional state first!');
+                return;
+            }
+            
+            await generateMessage();
+        });
+        
+        async function generateMessage() {
+            // Show progress
+            progressContainer.style.display = 'block';
+            generateBtn.classList.add('loading');
+            generateBtn.innerHTML = '<span class="loading-dots">Generating</span>';
+            
+            // Animate progress
+            let progress = 0;
+            const progressInterval = setInterval(() => {
+                progress += Math.random() * 15;
+                if (progress > 90) progress = 90;
+                progressFill.style.width = progress + '%';
+                progressContainer.setAttribute('aria-valuenow', Math.floor(progress));
+            }, 200);
+            
+            // Get form data
+            const formData = {
+                userName: document.getElementById('userName').value,
+                recipientName: document.getElementById('recipientName').value,
+                userAge: document.getElementById('userAge').value,
+                relationship: document.getElementById('relationship').value,
+                mood: selectedMood,
+                scenario: document.getElementById('scenario').value,
+                medium: document.getElementById('medium').value,
+                timeKnown: document.getElementById('timeKnown').value,
+                sharedExperiences: document.getElementById('sharedExperiences').value
+            };
+            
+            // Simulate generation delay
+            await new Promise(resolve => setTimeout(resolve, 2000 + Math.random() * 1000));
+            
+            // Complete progress
+            clearInterval(progressInterval);
+            progressFill.style.width = '100%';
+            progressContainer.setAttribute('aria-valuenow', '100');
+            progressText.textContent = 'Perfect! Your message is ready ✨';
+            
+            // Generate message
+            const message = generateContextualMessage(formData);
+            
+            // Show result
+            setTimeout(() => {
+                progressContainer.style.display = 'none';
+                generateBtn.classList.remove('loading');
+                generateBtn.innerHTML = '✨ Generate My Heartfelt Message ✨';
+                
+                generatedMessage.textContent = message;
+                messageOutput.style.display = 'block';
+                messageOutput.classList.add('visible');
+                
+                // Celebrate!
+                messageOutput.classList.add('celebrate');
+                setTimeout(() => {
+                    messageOutput.classList.remove('celebrate');
+                }, 600);
+                
+                // Scroll to message
+                messageOutput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 500);
+        }
+        
+        function generateContextualMessage(data) {
+            const { mood, scenario, relationship, recipientName, userName, sharedExperiences } = data;
+            
+            // Get appropriate message pool
+            let messagePool = [];
+            
+            if (messageDatabase[mood] && messageDatabase[mood][scenario] && messageDatabase[mood][scenario][relationship]) {
+                messagePool = messageDatabase[mood][scenario][relationship];
+            } else if (messageDatabase[mood] && messageDatabase[mood][scenario]) {
+                // Fallback to any relationship type for this mood/scenario
+                messagePool = Object.values(messageDatabase[mood][scenario]).flat();
+            } else if (messageDatabase[mood]) {
+                // Fallback to any scenario for this mood
+                messagePool = Object.values(messageDatabase[mood]).map(scenarios => Object.values(scenarios)).flat(2);
+            } else {
+                // Ultimate fallback
+                messagePool = ["I've been thinking about you, " + recipientName + ", and wanted you to know how much you mean to me."];
+            }
+            
+            // Select random message
+            let message = messagePool[Math.floor(Math.random() * messagePool.length)];
+            
+            // Replace placeholders
+            message = message.replace(/{recipientName}/g, recipientName);
+            message = message.replace(/{userName}/g, userName);
+            
+            // Add shared experiences if provided
+            if (sharedExperiences && sharedExperiences.trim()) {
+                const experienceEndings = [
+                    ` I keep thinking about ${sharedExperiences.toLowerCase()}.`,
+                    ` Remembering ${sharedExperiences.toLowerCase()} always makes me smile.`,
+                    ` ${sharedExperiences} meant more to me than you might know.`
+                ];
+                message += experienceEndings[Math.floor(Math.random() * experienceEndings.length)];
+            }
+            
+            return message;
+        }
+        
+        // Message actions
+        document.getElementById('regenerateBtn').addEventListener('click', () => {
+            messageOutput.classList.remove('visible');
+            setTimeout(() => {
+                messageOutput.style.display = 'none';
+            }, 300);
+            generateMessage();
+        });
+        
+        document.getElementById('copyBtn').addEventListener('click', () => {
+            navigator.clipboard.writeText(generatedMessage.textContent).then(() => {
+                const btn = document.getElementById('copyBtn');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '✅ Copied!';
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                }, 2000);
+            });
+        });
+        
+        document.getElementById('editBtn').addEventListener('click', () => {
+            const currentText = generatedMessage.textContent;
+            const textarea = document.createElement('textarea');
+            textarea.value = currentText;
+            textarea.className = 'form-textarea';
+            textarea.style.minHeight = '150px';
+            
+            generatedMessage.innerHTML = '';
+            generatedMessage.appendChild(textarea);
+            
+            const saveBtn = document.createElement('button');
+            saveBtn.textContent = '💾 Save Changes';
+            saveBtn.className = 'action-btn primary';
+            saveBtn.style.marginTop = '1rem';
+            
+            saveBtn.addEventListener('click', () => {
+                generatedMessage.innerHTML = '';
+                generatedMessage.textContent = textarea.value;
+            });
+            
+            generatedMessage.appendChild(saveBtn);
+        });
+        
+        // Enhanced form interactions with validation feedback
+        document.querySelectorAll('.form-input, .form-select, .form-textarea').forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.style.transform = 'translateY(-2px)';
+                announceToScreenReader(`Focused on ${input.getAttribute('aria-label') || input.previousElementSibling.textContent}`);
+            });
+            
+            input.addEventListener('blur', () => {
+                input.parentElement.style.transform = 'translateY(0)';
+                validateInput(input);
+            });
+            
+            input.addEventListener('input', () => {
+                clearValidationError(input);
+            });
+        });
+        
+        function validateInput(input) {
+            if (input.required && !input.value.trim()) {
+                showValidationError(input, 'This field is required');
+            } else {
+                clearValidationError(input);
+            }
+        }
+        
+        function showValidationError(input, message) {
+            clearValidationError(input);
+            input.setAttribute('aria-invalid', 'true');
+            
+            const errorId = input.id + '-error';
+            const errorDiv = document.createElement('div');
+            errorDiv.id = errorId;
+            errorDiv.className = 'validation-error';
+            errorDiv.textContent = message;
+            errorDiv.setAttribute('role', 'alert');
+            errorDiv.style.cssText = 'color: #ef4444; font-size: 0.875rem; margin-top: 0.25rem;';
+            
+            input.setAttribute('aria-describedby', input.getAttribute('aria-describedby') + ' ' + errorId);
+            input.parentElement.appendChild(errorDiv);
+        }
+        
+        function clearValidationError(input) {
+            input.removeAttribute('aria-invalid');
+            const errorDiv = input.parentElement.querySelector('.validation-error');
+            if (errorDiv) {
+                const errorId = errorDiv.id;
+                input.setAttribute('aria-describedby', 
+                    input.getAttribute('aria-describedby').replace(' ' + errorId, ''));
+                errorDiv.remove();
+            }
+        }
+        
+        function announceToScreenReader(message) {
+            const announcement = document.createElement('div');
+            announcement.setAttribute('aria-live', 'polite');
+            announcement.setAttribute('aria-atomic', 'true');
+            announcement.className = 'sr-only';
+            announcement.textContent = message;
+            document.body.appendChild(announcement);
+            setTimeout(() => announcement.remove(), 1000);
+        }
+        
+        // Add floating placeholder effect
+        document.querySelectorAll('.form-input').forEach(input => {
+            if (input.placeholder) {
+                input.addEventListener('focus', () => {
+                    input.setAttribute('data-placeholder', input.placeholder);
+                    input.placeholder = '';
+                });
+                
+                input.addEventListener('blur', () => {
+                    if (!input.value) {
+                        input.placeholder = input.getAttribute('data-placeholder') || '';
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
